@@ -1,8 +1,12 @@
 # Crown
 
-Natural-language browser-tab activator for macOS. Press a global hotkey,
-type a fuzzy description of a tab ("article about the stock market on
-cnn"), and Crown finds the matching tab and brings it to the foreground.
+Natural-language browser-tab switcher for macOS. Press ⌥T, type a few
+words about the tab you want ("that hotel in lisbon", "the pricing
+page", "email"), and Crown jumps to it in Chrome or Safari. It matches
+by keyword instantly and by meaning, so the words don't need to be in
+the tab's title.
+
+Website: https://crown.withaifirst.com
 
 ## Download
 
@@ -10,28 +14,43 @@ cnn"), and Crown finds the matching tab and brings it to the foreground.
   download, double-click to mount, drag `Crown.app` onto the `Applications`
   folder.
 - **[Crown.dmg.zip](https://github.com/AIFirst-LLC/crown/releases/latest/download/Crown.dmg.zip)** —
-  same DMG wrapped in a zip that preserves the custom Finder icon through
-  HTTP transport. Use this if you care about the icon on the downloaded
-  file; Safari auto-extracts it on download.
+  the same disk image zipped, for web servers that strip the file's icon.
 
-Requires macOS 14 or later. Signed with a Developer ID certificate and
-notarized by Apple, so no Gatekeeper prompts.
+Both are signed with a Developer ID certificate and notarized by Apple.
+The "Source code" archives GitHub attaches to every release are automatic
+snapshots of this repository, which contains only this README.
 
-## What it does
+## Requirements
 
-1. Press `⌥T` anywhere on macOS.
-2. A small palette appears in the center of the screen.
-3. Type a description of the tab you want — anything from a literal phrase
-   from the title to a vague description of what's on the page.
-4. Press `Return` on the highlighted result. Crown switches to that tab,
+- Apple silicon Mac (M1 or later). Intel Macs are not supported.
+- macOS 14 Sonoma or newer.
+- About 3 GB of disk for the on-device model, downloaded once on first
+  launch. Keyword search works right away; matching by meaning switches
+  on when the download finishes.
+
+## How it works
+
+1. Press `⌥T` anywhere.
+2. Type a description of the tab you want.
+3. Press `Return` on the highlighted result. Crown switches to that tab,
    crossing Spaces if needed.
 
-Works with Chrome, Brave, Edge, Arc, and Safari. Falls back gracefully on
-title + URL matching when content extraction isn't available.
+Matching by meaning runs on your Mac with Google's Gemma 3n and a small
+built-in tuning for picking tabs. Nothing you browse leaves the device:
+beyond fetching a site's own icon for tabs Chrome hasn't cached, Crown's
+only network requests are the one-time model download and a daily check
+for a new version.
+
+Crown needs Automation access to control your browser (macOS asks on
+first use). For matching on page text, allow "JavaScript from Apple
+Events" in the browser (Chrome: View → Developer; Safari: Settings →
+Advanced → "Show features for web developers", then Settings →
+Developer). Without it, tabs still match by title and address.
 
 ## Source
 
-Source lives in a private repo. This repo is the public download host.
+Source lives in a private repository. This repository hosts the
+downloads.
 
 ## License
 
